@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutor de estudio local · Agente 3</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="layout">
+    <aside class="library" aria-label="Biblioteca de apuntes">
+      <p class="eyebrow">AGENTE 3 · ESTUDIO LOCAL</p>
+      <h1>Mis apuntes</h1>
+      <p class="muted">Añade materiales para que el tutor pueda consultarlos.</p>
+      <form id="upload-form" >
+        <label class="file-button" for="documents">＋ Añadir documento</label>
+        <input id="documents" name="documents[]" type="file" accept=".txt,.md,.pdf" multiple>
+        <button type="submit">Guardar en la biblioteca</button>
+      </form>
+      <p id="library-status" class="muted" role="status">Todavía no se han cargado documentos.</p>
+      <ul id="document-list" class="document-list"></ul>
+      <p class="privacy-note">Los documentos se guardan en este ordenador.</p>
+    </aside>
+    <section class="chat-panel" aria-label="Conversación con el tutor">
+      <header class="chat-header">
+        <div><p class="eyebrow">TU TUTOR</p><h2>Pregunta sobre tus materiales</h2></div>
+        <button id="quiz-button" type="button">Crear cuestionario</button>
+      </header>
+      <div id="conversation" class="conversation" aria-live="polite">
+        <p class="welcome">¡Hola! Añade tus apuntes y pregúntame algo. Te indicaré qué fuentes consulté.</p>
+      </div>
+      <form id="chat-form" class="chat-form">
+        <label for="question">Tu pregunta</label>
+        <textarea id="question" name="question" rows="3" maxlength="1000" required placeholder="Por ejemplo: ¿cuáles son las ideas principales del tema 1?"></textarea>
+        <div class="form-row"><span class="muted">El tutor buscará primero en tus documentos.</span><button type="submit">Enviar pregunta</button></div>
+      </form>
+    </section>
+  </main>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
